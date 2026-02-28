@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProposalStatus {
+  DRAFT
+  ASSESSED
+  COMPLETED
+  QUOTE_REQUESTED
+}
+
+model Proposal {
+  id               String         @id @default(uuid())
+  name             String
+  status           ProposalStatus @default(DRAFT)
+  summary          String?
+  timerStartedAt   DateTime?
+  pdfUrl           String?
+  quoteRequestedAt DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  documents Document[]
+  answers   Answer[]
+
+  @@map("proposals")
+}
+
+model Document {
+  id           String   @id @default(uuid())
+  proposalId   String
+  originalName String
+  storageName  String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+
+  proposal Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@map("documents")
+}
+
+model Answer {
+  id         String   @id @default(uuid())
+  proposalId String
+  question   String
+  answer     String
+  createdAt  DateTime @default(now())
+
+  proposal Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@map("answers")
+}

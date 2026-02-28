@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    ports:
+      - '3001:3001'
+    environment:
+      PORT: 3001
+      CORS_ORIGIN: http://localhost:3000
+      APP_URL: http://localhost:3001
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/rfp_proposals?schema=public
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: gemini-2.5-pro
+      GEMINI_TIMEOUT_MS: 30000
+      UPLOAD_PATH: ./uploads/documents
+      PDF_STORAGE_PATH: ./uploads/pdfs
+      CONTEXT_TIMER_MINUTES: 15
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rfp_proposals
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  uploads_data:
