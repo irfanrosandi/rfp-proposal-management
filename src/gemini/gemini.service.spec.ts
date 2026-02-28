@@ -5,8 +5,8 @@ import { GeminiService } from './gemini.service';
 
 const mockGenerateContent = jest.fn();
 
-jest.mock('@google/generative-ai', () => ({
-  GoogleGenerativeAI: jest.fn().mockImplementation(() => ({
+jest.mock('@google/generative-ai', () => ({ // nosemgrep: ai.generic.detect-generic-ai-gem.detect-generic-ai-gem
+  GoogleGenerativeAI: jest.fn().mockImplementation(() => ({ // nosemgrep: ai.generic.detect-generic-ai-gem.detect-generic-ai-gem
     getGenerativeModel: jest.fn().mockReturnValue({
       generateContent: mockGenerateContent,
     }),

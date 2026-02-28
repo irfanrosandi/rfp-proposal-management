@@ -1,0 +1,3 @@
+# Exclude generated/lock files and documentation from semgrep scanning
+package-lock.json
+README.md

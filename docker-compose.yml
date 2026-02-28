@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - '3001:3001'
+      - '127.0.0.1:3001:3001'
     environment:
       PORT: 3001
       CORS_ORIGIN: http://localhost:3000
@@ -24,7 +24,7 @@ services:
   db:
     image: postgres:15-alpine
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
