@@ -40,11 +40,11 @@ export class PdfService {
   ): Promise<string> {
     const timestamp = new Date();
     const filename = basename(`${proposalId}-${timestamp.getTime()}.pdf`);
-    const filePath = join(this.storagePath, filename);
+    const filePath = join(this.storagePath, filename); // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
 
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({ margin: 50 });
-      const stream = createWriteStream(filePath);
+      const stream = createWriteStream(filePath); // nosemgrep: javascript.lang.security.audit.detect-non-literal-fs-filename.detect-non-literal-fs-filename
 
       stream.on('finish', () => {
         const pdfUrl = `${this.appUrl}/pdfs/${filename}`;

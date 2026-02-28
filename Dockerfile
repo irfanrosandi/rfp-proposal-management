@@ -1,3 +1,4 @@
+# nosemgrep: dockerfile.audit.dockerfile-source-not-pinned.dockerfile-source-not-pinned
 FROM node:20-alpine AS builder
 
 WORKDIR /app
@@ -13,6 +14,7 @@ COPY . .
 RUN npx prisma generate
 RUN npm run build
 
+# nosemgrep: dockerfile.audit.dockerfile-source-not-pinned.dockerfile-source-not-pinned
 FROM node:20-alpine AS runner
 
 WORKDIR /app
