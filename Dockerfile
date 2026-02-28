@@ -26,7 +26,9 @@ RUN npm ci --omit=dev
 
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
-RUN mkdir -p uploads/documents uploads/pdfs
+RUN mkdir -p uploads/documents uploads/pdfs && chown -R node:node uploads/
+
+USER node
 
 EXPOSE 3001
 

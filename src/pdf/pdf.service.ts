@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import PDFDocument from 'pdfkit';
 import { createWriteStream } from 'fs';
-import { join } from 'path';
+import { join, basename } from 'path';
 
 interface QuestionAnswer {
   question: string;
@@ -39,7 +39,7 @@ export class PdfService {
     questionsAndAnswers: QuestionAnswer[],
   ): Promise<string> {
     const timestamp = new Date();
-    const filename = `${proposalId}-${timestamp.getTime()}.pdf`;
+    const filename = basename(`${proposalId}-${timestamp.getTime()}.pdf`);
     const filePath = join(this.storagePath, filename);
 
     return new Promise((resolve, reject) => {

@@ -126,7 +126,7 @@ export class ProposalsService {
 
     const answerData = dto.answers.map((answer, index) => ({
       proposalId,
-      question: HARDCODED_QUESTIONS[index] || `Question ${index + 1}`,
+      question: HARDCODED_QUESTIONS[Number(index)] ?? `Question ${index + 1}`,
       answer,
     }));
 
